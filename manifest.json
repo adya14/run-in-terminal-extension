@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Select → Run in Terminal",
+  "version": "1.0",
+  "description": "Select text on a webpage and run it in your terminal without leaving Chrome.",
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "sudo_prompt.html",
+    "default_title": "Run in Terminal"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
